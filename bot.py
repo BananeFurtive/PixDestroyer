@@ -1,7 +1,8 @@
 import re
 import time
 import selenium
-
+import socket
+import pickle
 from selenium import webdriver
 from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.common.by import By
@@ -20,7 +21,7 @@ def init(state, log):
         driver = webdriver.Chrome(options=options)
         state["driver"] = driver
 
-        log("Ouverture de Pix et ChatGPT...", "info")
+        log("Ouverture de Pix", "info")
         driver.get("https://educonnect.education.gouv.fr/idp/profile/SAML2/POST/SSO?execution=e1s2")
 
         log("Connecte-toi, va sur Pix et séléctionne la compétence que tu veux travailler puis clique sur CONTINUER", "warning")
@@ -38,6 +39,22 @@ def init(state, log):
 
         if not state["running"]:
             return
+        
+        # Type de question
+        element = driver.find_element(By.CLASS_NAME,"challenge-response__instructions")
+        typeDeQ = element.text
+        if typeDeQ == "Séléctionnez une seule réponse.":
+            typeDeR = 1
+        # 1 = QCM
+        
+        element = driver.find_element(By.CLASS_NAME,"challenge-statement-instruction__text")
+        question = element.text
+        
+        #résolution de la question
+        
+        
+        
+        
         
         
         

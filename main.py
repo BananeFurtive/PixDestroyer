@@ -8,8 +8,8 @@ state = {
     "bot_thread": None,
     "driver": None,
     "dark_mode": False,
-    "unepage": False,
     "first_copy": True,
+    "mode": "main_pc",
 }
 
 import threading

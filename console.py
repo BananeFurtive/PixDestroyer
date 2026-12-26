@@ -70,6 +70,15 @@ def toggle_theme(root, frame, log_area, theme_button, buttons):
 log_area = None
 root = None
 
+def switch_mode(btn_mode):
+    if main.state["mode"] == "main_pc":
+        main.state["mode"] = "secondary_pc"
+        log("Mode changé en Secondary PC", "info")
+        btn_mode.config(text="Main PC")
+    else:
+        main.state["mode"] = "main_pc"
+        log("Mode changé en Main PC", "info")
+        btn_mode.config(text="Secondary PC")
 
 def log(msg, level="info"):
     if root is None or log_area is None:
